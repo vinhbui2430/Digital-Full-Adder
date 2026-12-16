@@ -1,0 +1,206 @@
+{
+  "fo4_ps": 104.46,
+  "fo4_tphl_ps": 103.6,
+  "fo4_tplh_ps": 105.32,
+  "fo4_trise_ps": 143.2,
+  "fo4_tfall_ps": 166.0,
+  "cells_char_ps": {
+    "warning": 0.0,
+    "and_a_rise": 105.9,
+    "and_a_fall": 119.2,
+    "and_b_rise": 107.8,
+    "and_b_fall": 121.6,
+    "ha_ac_rise": 125.2,
+    "ha_bc_rise": 127.2,
+    "ha_as_fall": 274.8,
+    "ha_bs_fall": 276.7,
+    "tnom": 27000000000000.0,
+    "temp": 27000000000000.0,
+    "totiter": 2.6739e+16,
+    "traniter": 2.6716e+16,
+    "tranpoints": 1.309e+16,
+    "accept": 1.309e+16,
+    "rejected": 0.0,
+    "fillins": 6000000000000.0
+  },
+  "fa_euler57": {
+    "FA28": {
+      "correct": "57/57",
+      "tp_s_max_ps": 308.0,
+      "tp_s_avg_ps": 227.3,
+      "tp_c_max_ps": 223.6,
+      "tp_c_avg_ps": 165.7,
+      "slew_max_ps": 128.5,
+      "vol_max_mv": 0.0,
+      "voh_min_v": 1.8,
+      "glitches": 4,
+      "arcs_max_ps": {
+        "A->S": 308.0,
+        "B->S": 295.7,
+        "Ci->S": 285.6,
+        "A->Co": 213.5,
+        "B->Co": 187.5,
+        "Ci->Co": 185.0
+      },
+      "p_avg_uw": 58.26,
+      "e_op_fj": 116.5,
+      "pdp_fj": 17.9
+    },
+    "FA34": {
+      "correct": "57/57",
+      "tp_s_max_ps": 432.8,
+      "tp_s_avg_ps": 274.0,
+      "tp_c_max_ps": 386.9,
+      "tp_c_avg_ps": 272.3,
+      "slew_max_ps": 229.1,
+      "vol_max_mv": 0.126,
+      "voh_min_v": 1.8,
+      "glitches": 22,
+      "arcs_max_ps": {
+        "A->S": 429.5,
+        "B->S": 432.8,
+        "Ci->S": 230.2,
+        "A->Co": 386.9,
+        "B->Co": 384.8,
+        "Ci->Co": 249.9
+      },
+      "p_avg_uw": 93.8,
+      "e_op_fj": 187.6,
+      "pdp_fj": 40.6
+    }
+  },
+  "mul4_rand": {
+    "correct": "256/256",
+    "tp_max_ps": 1771.1,
+    "tp_avg_ps": 778.3,
+    "worst_pair": "(12x6)->(11x11) @ P5",
+    "slew_max_ps": 232.8,
+    "vol_max_mv": 0.063,
+    "voh_min_v": 1.8,
+    "glitches": 377,
+    "per_bit_max_ps": [
+      140.0,
+      437.5,
+      858.3,
+      1294.2,
+      1544.0,
+      1771.1,
+      1443.8,
+      1425.8
+    ],
+    "p_dyn_uw": 403.5,
+    "e_op_pj": 1.61
+  },
+  "mul4_crit": {
+    "correct": "12/12",
+    "tp_max_ps": 1940.8,
+    "tp_avg_ps": 1279.9,
+    "worst_pair": "(0x0)->(11x11) @ P6",
+    "slew_max_ps": 205.5,
+    "vol_max_mv": 0.06,
+    "voh_min_v": 1.8,
+    "glitches": 38,
+    "per_bit_max_ps": [
+      128.9,
+      387.0,
+      721.8,
+      1280.9,
+      1545.9,
+      1772.3,
+      1940.8,
+      1838.6
+    ]
+  },
+  "mul4_pdp_pj": 0.783,
+  "mul4s_rand": {
+    "correct": "256/256",
+    "tp_max_ps": 1728.1,
+    "tp_avg_ps": 906.9,
+    "worst_pair": "(5x2)->(-1x4) @ P6",
+    "slew_max_ps": 240.4,
+    "vol_max_mv": 0.064,
+    "voh_min_v": 1.8,
+    "glitches": 558,
+    "per_bit_max_ps": [
+      139.3,
+      430.4,
+      833.3,
+      1306.2,
+      1421.8,
+      1701.7,
+      1728.1,
+      1633.8
+    ],
+    "p_dyn_uw": 534.3,
+    "e_op_pj": 2.14
+  },
+  "mul4s_crit": {
+    "correct": "12/12",
+    "tp_max_ps": 2012.4,
+    "tp_avg_ps": 1377.9,
+    "worst_pair": "(3x3)->(2x-1) @ P6",
+    "slew_max_ps": 205.6,
+    "vol_max_mv": 0.05,
+    "voh_min_v": 1.8,
+    "glitches": 32,
+    "per_bit_max_ps": [
+      135.6,
+      402.6,
+      722.9,
+      1084.4,
+      1616.1,
+      1800.1,
+      2012.4,
+      1932.8
+    ]
+  },
+  "mul4s_pdp_pj": 1.075,
+  "leakage_nw": {
+    "MUL4": 2.57,
+    "MUL4S": 2.62
+  },
+  "counter256": {
+    "MUL4": {
+      "correct": "256/256",
+      "tp_max_ps": 1596.8,
+      "tp_avg_ps": 567.6,
+      "worst_pair": "(10x15)->(11x15) @ P5",
+      "slew_max_ps": 217.0,
+      "vol_max_mv": 0.059,
+      "voh_min_v": 1.8,
+      "glitches": 188,
+      "per_bit_max_ps": [
+        134.0,
+        380.9,
+        715.6,
+        1141.9,
+        1508.8,
+        1596.8,
+        1546.6,
+        1137.8
+      ],
+      "p_dyn_uw": 209.0
+    },
+    "MUL4S": {
+      "correct": "256/256",
+      "tp_max_ps": 1662.0,
+      "tp_avg_ps": 541.1,
+      "worst_pair": "(7x-1)->(-8x-1) @ P6",
+      "slew_max_ps": 220.5,
+      "vol_max_mv": 0.063,
+      "voh_min_v": 1.8,
+      "glitches": 305,
+      "per_bit_max_ps": [
+        133.3,
+        380.6,
+        715.0,
+        1278.4,
+        1471.4,
+        1453.7,
+        1662.0,
+        1606.9
+      ],
+      "p_dyn_uw": 265.9
+    }
+  }
+}

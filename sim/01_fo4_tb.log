@@ -1,0 +1,37 @@
+Circuit: * ============================================================================
+
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Direct Newton iteration for .op point succeeded.
+
+tphl=1.03598e-10 FROM 1.20381e-09 TO 1.30741e-09
+tplh=1.05321e-10 FROM 3.23811e-09 TO 3.34343e-09
+fo4: (tphl+tplh)/2=1.04459e-10
+trise_10_90=1.43202e-10 FROM 3.27881e-09 TO 3.42201e-09
+tfall_10_90=1.65955e-10 FROM 1.23986e-09 TO 1.40581e-09
+
+
+Date: Wed Dec 16 11:34:43 2026
+Total elapsed time: 0.308 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 12115
+traniter = 12101
+tranpoints = 6042
+accept = 6036
+rejected = 6
+matrix size = 17
+fillins = 0
+solver = Normal
+Avg thread counts: 3.3/2.0/2.0/1.5
+Matrix Compiler1: 966 bytes object code size  0.3/0.2/[0.2]
+Matrix Compiler2: 1.58 KB object code size  0.2/0.4/[0.2]
+

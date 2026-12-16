@@ -1,0 +1,20 @@
+Version 4
+SymbolType BLOCK
+RECTANGLE Normal -64 -48 64 48
+TEXT 0 0 Center 2 HA14
+WINDOW 0 0 -64 Center 2
+PIN -64 -16 LEFT 8
+PINATTR PinName a
+PINATTR SpiceOrder 1
+PIN -64 16 LEFT 8
+PINATTR PinName b
+PINATTR SpiceOrder 2
+PIN 64 -16 RIGHT 8
+PINATTR PinName s
+PINATTR SpiceOrder 3
+PIN 64 16 RIGHT 8
+PINATTR PinName c
+PINATTR SpiceOrder 4
+PIN 0 -48 TOP 8
+PINATTR PinName vdd
+PINATTR SpiceOrder 5

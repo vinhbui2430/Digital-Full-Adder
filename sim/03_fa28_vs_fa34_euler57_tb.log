@@ -1,0 +1,50 @@
+Circuit: * ============================================================================
+
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Direct Newton iteration for .op point succeeded.
+
+p_avg_fa28: AVG(-v(vdd_fa28)*i(vdd_fa28))=5.826e-05 FROM 2e-09 TO 1.14e-07
+p_avg_fa34: AVG(-v(vdd_fa34)*i(vdd_fa34))=9.37966e-05 FROM 2e-09 TO 1.14e-07
+e_op_fa28: p_avg_fa28*2n=1.1652e-13
+e_op_fa34: p_avg_fa34*2n=1.87593e-13
+
+
+Date: Wed Dec 16 11:34:50 2026
+Total elapsed time: 4.899 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 118371
+traniter = 118340
+tranpoints = 57354
+accept = 57354
+rejected = 0
+matrix size = 62
+fillins = 36
+solver = Normal
+Avg thread counts: 3.0/3.1/1.1/1.0
+Matrix Compiler1: 10.60 KB object code size  1.7/0.9/[0.8]
+Matrix Compiler2: 8.20 KB object code size  0.6/0.8/[0.4]
+

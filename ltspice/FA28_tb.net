@@ -1,0 +1,76 @@
+* C:\Users\ADMIN\Desktop\code\FA\ltspice\FA28_tb.asc
+VTB vtb 0 1.8
+VDD1 vdd1 0 1.8
+VCI in_ci 0 PULSE(1.8 0 2n 50p 50p 2n 4n)
+VB in_b 0 PULSE(1.8 0 4n 50p 50p 4n 8n)
+VA in_a 0 PULSE(1.8 0 8n 50p 50p 8n 16n)
+XXDA in_a a vtb inv4x
+XXDB in_b b vtb inv4x
+XXDCI in_ci ci vtb inv4x
+XXDUT a b ci s co vdd1 fa28
+XXLS s vtb load4
+XXLC co vtb load4
+
+* block symbol definitions
+.subckt inv4x in out vdd
+M1 out in vdd vdd CMOSP l=180n w=6u
+M2 out in 0 0 CMOSN l=180n w=1.44u
+.ends inv4x
+
+.subckt fa28 a b ci s co vdd
+MP1 x a vdd vdd CMOSP l=180n w=3u
+MP2 x b vdd vdd CMOSP l=180n w=3u
+MP3 cob ci x vdd CMOSP l=180n w=3u
+MP4 y b vdd vdd CMOSP l=180n w=3u
+MP5 cob a y vdd CMOSP l=180n w=3u
+MN1 xn a 0 0 CMOSN l=180n w=720n
+MN2 xn b 0 0 CMOSN l=180n w=720n
+MN3 cob ci xn 0 CMOSN l=180n w=720n
+MN4 yn b 0 0 CMOSN l=180n w=720n
+MN5 cob a yn 0 CMOSN l=180n w=720n
+MP6 z a vdd vdd CMOSP l=180n w=3u
+MP7 z b vdd vdd CMOSP l=180n w=3u
+MP8 z ci vdd vdd CMOSP l=180n w=3u
+MP9 sb cob z vdd CMOSP l=180n w=3u
+MP10 w1 a vdd vdd CMOSP l=180n w=4.5u
+MP11 w2 b w1 vdd CMOSP l=180n w=4.5u
+MP12 sb ci w2 vdd CMOSP l=180n w=4.5u
+MN6 zn a 0 0 CMOSN l=180n w=720n
+MN7 zn b 0 0 CMOSN l=180n w=720n
+MN8 zn ci 0 0 CMOSN l=180n w=720n
+MN9 sb cob zn 0 CMOSN l=180n w=720n
+MN10 w1n a 0 0 CMOSN l=180n w=1.08u
+MN11 w2n b w1n 0 CMOSN l=180n w=1.08u
+MN12 sb ci w2n 0 CMOSN l=180n w=1.08u
+XXIC cob co vdd inv2
+XXIS sb s vdd inv2
+.ends fa28
+
+.subckt load4 in vdd
+XX1 in o1 vdd inv
+XX2 in o2 vdd inv
+XX3 in o3 vdd inv
+XX4 in o4 vdd inv
+.ends load4
+
+.subckt inv2 in out vdd
+M1 out in vdd vdd CMOSP l=180n w=3u
+M2 out in 0 0 CMOSN l=180n w=720n
+.ends inv2
+
+.subckt inv in out vdd
+M1 out in vdd vdd CMOSP l=180n w=1.5u
+M2 out in 0 0 CMOSN l=180n w=360n
+.ends inv
+
+.model NMOS NMOS
+.model PMOS PMOS
+.lib C:\Users\ADMIN\AppData\Local\LTspice\lib\cmp\standard.mos
+* FA28_tb.asc - 1-bit Mirror Full Adder GUI Testbench (8/8 states, T=2ns)
+.include tsmc180.lib
+.temp 27
+.options plotwinsize=0
+.tran 0 32n 0 2p
+.meas tran p_avg_fa28 AVG (-V(vdd1)*I(VDD1)) FROM 2n TO 32n
+.backanno
+.end

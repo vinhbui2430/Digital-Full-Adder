@@ -1,0 +1,40 @@
+* C:\Users\ADMIN\Desktop\code\FA\ltspice\FO4_tb.asc
+VDD vdd 0 1.8
+VIN in 0 PULSE(0 1.8 1n 50p 50p 2n 4n)
+XX1 in n1 vdd inv
+XXP1a n1 d1a vdd inv
+XXP1b n1 d1b vdd inv
+XXP1c n1 d1c vdd inv
+XX2 n1 n2 vdd inv
+XXP2a n2 d2a vdd inv
+XXP2b n2 d2b vdd inv
+XXP2c n2 d2c vdd inv
+XXD n2 n3 vdd inv
+XXL n3 vdd load4
+
+* block symbol definitions
+.subckt inv in out vdd
+M1 out in vdd vdd CMOSP l=180n w=1.5u
+M2 out in 0 0 CMOSN l=180n w=360n
+.ends inv
+
+.subckt load4 in vdd
+XX1 in o1 vdd inv
+XX2 in o2 vdd inv
+XX3 in o3 vdd inv
+XX4 in o4 vdd inv
+.ends load4
+
+.model NMOS NMOS
+.model PMOS PMOS
+.lib C:\Users\ADMIN\AppData\Local\LTspice\lib\cmp\standard.mos
+* FO4_tb.asc - 3-Stage FO4 Delay Measurement (Click Run -> Ctrl+L for .meas)
+.include tsmc180.lib
+.temp 27
+.options plotwinsize=0
+.tran 0 6n 0 1p
+.meas tran tphl TRIG V(n2) VAL=0.9 RISE=1 TARG V(n3) VAL=0.9 FALL=1
+.meas tran tplh TRIG V(n2) VAL=0.9 FALL=1 TARG V(n3) VAL=0.9 RISE=1
+.meas tran fo4 PARAM (tphl+tplh)/2
+.backanno
+.end

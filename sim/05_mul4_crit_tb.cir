@@ -1,0 +1,79 @@
+* ============================================================================
+* 05_mul4_crit_tb.cir - MUL4 Top-6 Worst-Case Critical Path Transitions
+* Pair 1 (t=4ns): (0,0) -> (11,11) -> Expected tp_max ~ 1965 ps (18.8 FO4) at P6
+* Pair 2 (t=12ns): (3,3) -> (10,14) -> Expected tp ~ 1855 ps at P7
+* ============================================================================
+.include ../models/tsmc180.lib
+.lib cells.lib
+.temp 27
+.options plotwinsize=0
+
+VTB  vtb  0 1.8
+VDD1 vdd1 0 1.8
+
+VA0 in_a0 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 12.0000n 0.0 12.0500n 1.8 16.0000n 1.8
++ 16.0500n 0.0 20.0000n 0.0 20.0500n 1.8 24.0000n 1.8 24.0500n 0.0 28.0000n 0.0
++ 28.0500n 1.8 32.0000n 1.8 32.0500n 0.0 36.0000n 0.0 36.0500n 1.8 44.0000n 1.8
++ 44.0500n 0.0 48.0000n 0.0)
+VA1 in_a1 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 40.0000n 0.0 40.0500n 1.8 44.0000n 1.8
++ 44.0500n 0.0 48.0000n 0.0)
+VA2 in_a2 0 PWL(
++ 0.0000n 1.8 20.0000n 1.8 20.0500n 0.0 24.0000n 0.0 24.0500n 1.8 48.0000n 1.8)
+VA3 in_a3 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 8.0000n 0.0 8.0500n 1.8 12.0000n 1.8
++ 12.0500n 0.0 16.0000n 0.0 16.0500n 1.8 20.0000n 1.8 20.0500n 0.0 24.0000n 0.0
++ 24.0500n 1.8 28.0000n 1.8 28.0500n 0.0 32.0000n 0.0 32.0500n 1.8 36.0000n 1.8
++ 36.0500n 0.0 40.0000n 0.0 40.0500n 1.8 44.0000n 1.8 44.0500n 0.0 48.0000n 0.0)
+VB0 in_b0 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 12.0000n 0.0 12.0500n 1.8 16.0000n 1.8
++ 16.0500n 0.0 40.0000n 0.0 40.0500n 1.8 44.0000n 1.8 44.0500n 0.0 48.0000n 0.0)
+VB1 in_b1 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 20.0000n 0.0 20.0500n 1.8 24.0000n 1.8
++ 24.0500n 0.0 40.0000n 0.0 40.0500n 1.8 44.0000n 1.8 44.0500n 0.0 48.0000n 0.0)
+VB2 in_b2 0 PWL(
++ 0.0000n 1.8 12.0000n 1.8 12.0500n 0.0 16.0000n 0.0 16.0500n 1.8 28.0000n 1.8
++ 28.0500n 0.0 32.0000n 0.0 32.0500n 1.8 36.0000n 1.8 36.0500n 0.0 40.0000n 0.0
++ 40.0500n 1.8 44.0000n 1.8 44.0500n 0.0 48.0000n 0.0)
+VB3 in_b3 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 8.0000n 0.0 8.0500n 1.8 12.0000n 1.8
++ 12.0500n 0.0 16.0000n 0.0 16.0500n 1.8 20.0000n 1.8 20.0500n 0.0 24.0000n 0.0
++ 24.0500n 1.8 28.0000n 1.8 28.0500n 0.0 32.0000n 0.0 32.0500n 1.8 44.0000n 1.8
++ 44.0500n 0.0 48.0000n 0.0)
+
+* 8 input drivers (INV4X on VTB)
+XDA0 in_a0 a0 vtb INV4X
+XDA1 in_a1 a1 vtb INV4X
+XDA2 in_a2 a2 vtb INV4X
+XDA3 in_a3 a3 vtb INV4X
+XDB0 in_b0 b0 vtb INV4X
+XDB1 in_b1 b1 vtb INV4X
+XDB2 in_b2 b2 vtb INV4X
+XDB3 in_b3 b3 vtb INV4X
+
+* Device Under Test (MUL4 on isolated VDD1)
+XDUT a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 p4 p5 p6 p7 vdd1 MUL4
+
+* 8 FO4 output loads (LOAD4 on VTB)
+XLP0 p0 vtb LOAD4
+XLP1 p1 vtb LOAD4
+XLP2 p2 vtb LOAD4
+XLP3 p3 vtb LOAD4
+XLP4 p4 vtb LOAD4
+XLP5 p5 vtb LOAD4
+XLP6 p6 vtb LOAD4
+XLP7 p7 vtb LOAD4
+
+.tran 0 48.0n 0 2p
+
+.meas tran p_dyn AVG (-V(vdd1)*I(VDD1)) FROM 4.0n TO 47.95n
+.meas tran e_op  PARAM p_dyn*4.0n
+
+* Pair 1: (0,0) -> (11,11) at t = 4ns (a0 rises first at DUT input; P6 rises last around 6.0ns)
+.meas tran t_in1      WHEN V(a0)=0.9 RISE=1 TD=3.8n
+.meas tran t_p6_1     WHEN V(p6)=0.9 RISE=1 TD=5.5n
+.meas tran tp_crit_p6 PARAM t_p6_1 - t_in1
+.meas tran slew_p6    TRIG V(p6) VAL=0.18 RISE=1 TD=5.5n TARG V(p6) VAL=1.62 RISE=1 TD=5.5n
+
+.end

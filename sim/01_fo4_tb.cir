@@ -1,0 +1,38 @@
+* ============================================================================
+* 01_fo4_tb.cir - Standard 3-Stage FO4 Delay Measurement (TSMC 180nm, TT, 27C)
+* X1, X2 shape realistic FO4 edges (each loaded by next stage + 3 parallel INV);
+* XD is the Device-Under-Test INV1x driving LOAD4 (4 parallel INV1x).
+* Expected (Chapter 2, Table 2.2): t_pHL ~ 103.7 ps, t_pLH ~ 105.5 ps, 1 FO4 ~ 104.5 ps
+* ============================================================================
+.include ../models/tsmc180.lib
+.lib cells.lib
+.temp 27
+.options plotwinsize=0
+
+VDD vdd 0 1.8
+VIN in 0 PULSE(0 1.8 1n 50p 50p 2n 4n)
+
+* Stage 1 (FO4 loaded: X2 + 3 dummy INV)
+X1    in n1  vdd INV
+XP1a  n1 d1a vdd INV
+XP1b  n1 d1b vdd INV
+XP1c  n1 d1c vdd INV
+
+* Stage 2 (FO4 loaded: XD + 3 dummy INV)
+X2    n1 n2  vdd INV
+XP2a  n2 d2a vdd INV
+XP2b  n2 d2b vdd INV
+XP2c  n2 d2c vdd INV
+
+* Stage 3: Measured reference inverter XD driving LOAD4
+XD    n2 n3  vdd INV
+XL    n3     vdd LOAD4
+
+.tran 0 6n 0 1p
+
+.meas tran tphl TRIG V(n2) VAL=0.9 RISE=1 TARG V(n3) VAL=0.9 FALL=1
+.meas tran tplh TRIG V(n2) VAL=0.9 FALL=1 TARG V(n3) VAL=0.9 RISE=1
+.meas tran fo4  PARAM (tphl+tplh)/2
+.meas tran trise_10_90 TRIG V(n3) VAL=0.18 RISE=1 TARG V(n3) VAL=1.62 RISE=1
+.meas tran tfall_10_90 TRIG V(n3) VAL=1.62 FALL=1 TARG V(n3) VAL=0.18 FALL=1
+.end

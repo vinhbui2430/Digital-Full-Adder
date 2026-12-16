@@ -1,0 +1,51 @@
+{
+  "FO4_tb.asc": {
+    "fo4_ps": 104.46
+  },
+  "FA28_tb.asc": {
+    "correct": "16/16",
+    "p_avg_uw": 53.5
+  },
+  "MUL4_tb.asc": {
+    "correct": "256/256",
+    "tp_max_ps": 1596.8,
+    "tp_avg_ps": 580.8,
+    "worst_pair": "(10x15)->(11x15) @ P5",
+    "slew_max_ps": 687.5,
+    "vol_max_mv": 0.059,
+    "voh_min_v": 1.8,
+    "glitches": 203,
+    "per_bit_max_ps": [
+      183.9,
+      380.9,
+      760.7,
+      1188.7,
+      1508.8,
+      1596.8,
+      1545.6,
+      1128.5
+    ],
+    "p_avg_uw": 214.2
+  },
+  "MUL4S_tb.asc": {
+    "correct": "256/256",
+    "tp_max_ps": 1717.0,
+    "tp_avg_ps": 559.0,
+    "worst_pair": "(7x-1)->(-8x-1) @ P6",
+    "slew_max_ps": 221.5,
+    "vol_max_mv": 0.064,
+    "voh_min_v": 1.8,
+    "glitches": 323,
+    "per_bit_max_ps": [
+      183.4,
+      380.7,
+      760.1,
+      1332.8,
+      1538.2,
+      1508.9,
+      1717.0,
+      1661.8
+    ],
+    "p_avg_uw": 273.6
+  }
+}

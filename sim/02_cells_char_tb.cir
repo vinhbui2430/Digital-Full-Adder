@@ -1,0 +1,52 @@
+* ============================================================================
+* 02_cells_char_tb.cir - Characterization of AND2 (6T), HA14 (14T), NAND2 (4T)
+* Driver: INV4X, Load: LOAD4 (FO4), TT, 27C, VDD = 1.8 V
+* Expected (Chapter 3, Table 3.4):
+*   AND2: A->Y ~ 109.5 ps, B->Y ~ 113.6 ps
+*   HA14: A->C ~ 138.3 ps, B->C ~ 141.6 ps, A->S ~ 280.1 ps, B->S ~ 283.0 ps
+* ============================================================================
+.include ../models/tsmc180.lib
+.lib cells.lib
+.temp 27
+.options plotwinsize=0
+
+VTB  vtb  0 1.8
+VDD1 vdd1 0 1.8
+
+VA in_a 0 PWL(
++ 0.0000n 1.8 4.0000n 1.8 4.0500n 0.0 6.0000n 0.0 6.0500n 1.8 8.0000n 1.8
++ 8.0500n 0.0 16.0000n 0.0 16.0500n 1.8 18.0000n 1.8 18.0500n 0.0 20.0000n 0.0
++ 20.0500n 1.8 26.0000n 1.8)
+VB in_b 0 PWL(
++ 0.0000n 1.8 2.0000n 1.8 2.0500n 0.0 10.0000n 0.0 10.0500n 1.8 12.0000n 1.8
++ 12.0500n 0.0 14.0000n 0.0 14.0500n 1.8 22.0000n 1.8 22.0500n 0.0 24.0000n 0.0
++ 24.0500n 1.8 26.0000n 1.8)
+
+XDA in_a a vtb INV4X
+XDB in_b b vtb INV4X
+
+* DUT 1: AND2
+XAND a b y_and vdd1 AND2
+XLA  y_and vtb LOAD4
+
+* DUT 2: NAND2
+XNAND a b y_nand vdd1 NAND2
+XLN   y_nand vtb LOAD4
+
+* DUT 3: HA14
+XHA  a b s_ha c_ha vdd1 HA14
+XLHS s_ha vtb LOAD4
+XLHC c_ha vtb LOAD4
+
+.tran 0 26.0n 0 2p
+
+* Key single-input transition measurements
+.meas tran and_a_rise  TRIG V(a) VAL=0.9 RISE=1 TARG V(y_and) VAL=0.9 RISE=1
+.meas tran and_a_fall  TRIG V(a) VAL=0.9 FALL=1 TARG V(y_and) VAL=0.9 FALL=1
+.meas tran and_b_rise  TRIG V(b) VAL=0.9 RISE=2 TARG V(y_and) VAL=0.9 RISE=3
+.meas tran and_b_fall  TRIG V(b) VAL=0.9 FALL=1 TARG V(y_and) VAL=0.9 FALL=2
+.meas tran ha_ac_rise  TRIG V(a) VAL=0.9 RISE=1 TARG V(c_ha)  VAL=0.9 RISE=1
+.meas tran ha_bc_rise  TRIG V(b) VAL=0.9 RISE=2 TARG V(c_ha)  VAL=0.9 RISE=3
+.meas tran ha_as_fall  TRIG V(a) VAL=0.9 RISE=1 TARG V(s_ha)  VAL=0.9 FALL=1
+.meas tran ha_bs_fall  TRIG V(b) VAL=0.9 RISE=2 TARG V(s_ha)  VAL=0.9 FALL=3
+.end

@@ -1,0 +1,192 @@
+* ============================================================================
+* Group 5 - VLSI Design Final Project (HUST, Semester 2026.1)
+* Complete 13-cell SPICE Subcircuit Library (TSMC 180nm / MOSIS T58F BSIM3v3.1)
+* Exact 1-to-1 match with Tex/VLSI_20261/code/{cells_co_ban,FA28,MUL4S}.sp
+*   - Basic & Testbench cells : INV, INV2, INV4X, LOAD4, NAND2, NOR2, AND2, OR2, HA14
+*   - Part 1 (35%)            : FA28 (28T Mirror Adder), FA34 (34T reference)
+*   - Part 2 (50%)            : MUL4 (376T 4x4 Unsigned Array Multiplier)
+*   - Part 3A (15%)           : MUL4S (380T 4x4 Signed Baugh-Wooley Multiplier)
+* ============================================================================
+
+* --- 1. Reference Inverter 1x (2T, Wp/Wn = 1.5u / 360n = 4.17) ---
+.subckt INV in out vdd
+M1 out in vdd vdd CMOSP l=180n w=1.5u
+M2 out in 0   0   CMOSN l=180n w=360n
+.ends INV
+
+* --- 2. Output Buffer Inverter 2x (2T, Wp/Wn = 3u / 720n) ---
+.subckt INV2 in out vdd
+M1 out in vdd vdd CMOSP l=180n w=3u
+M2 out in 0   0   CMOSN l=180n w=720n
+.ends INV2
+
+* --- 3. Input Driver Inverter 4x (2T, Wp/Wn = 6u / 1.44u) ---
+.subckt INV4X in out vdd
+M1 out in vdd vdd CMOSP l=180n w=6u
+M2 out in 0   0   CMOSN l=180n w=1.44u
+.ends INV4X
+
+* --- 4. Standard FO4 Output Load (4 parallel INV1x) ---
+.subckt LOAD4 in vdd
+X1 in o1 vdd INV
+X2 in o2 vdd INV
+X3 in o3 vdd INV
+X4 in o4 vdd INV
+.ends LOAD4
+
+* --- 5. Static CMOS 2-input NAND (4T) ---
+.subckt NAND2 a b out vdd
+MP1 out a vdd vdd CMOSP l=180n w=1.5u
+MP2 out b vdd vdd CMOSP l=180n w=1.5u
+MN1 out a x   0   CMOSN l=180n w=700n
+MN2 x   b 0   0   CMOSN l=180n w=700n
+.ends NAND2
+
+* --- 6. Static CMOS 2-input NOR (4T) ---
+.subckt NOR2 a b out vdd
+MP1 y   a vdd vdd CMOSP l=180n w=3u
+MP2 out b y   vdd CMOSP l=180n w=3u
+MN1 out a 0   0   CMOSN l=180n w=360n
+MN2 out b 0   0   CMOSN l=180n w=360n
+.ends NOR2
+
+* --- 7. Static CMOS 2-input AND (6T = NAND2 + INV) ---
+.subckt AND2 a b out vdd
+X1 a b nd vdd NAND2
+X2 nd out vdd INV
+.ends AND2
+
+* --- 8. Static CMOS 2-input OR (6T = NOR2 + INV, used by FA34) ---
+.subckt OR2 a b out vdd
+X1 a b nr vdd NOR2
+X2 nr out vdd INV
+.ends OR2
+
+* --- 9. Half Adder 14T (Midterm cell: C=INV(NAND2), S=NOR2(C, NOR2)) ---
+.subckt HA14 a b s c vdd
+XN  a b nd vdd NAND2
+XI  nd c vdd INV
+XR1 a b nr vdd NOR2
+XR2 c nr s vdd NOR2
+.ends HA14
+
+* --- 10. Part 1: 1-bit Mirror Full Adder 28T (FA28) ---
+* Exact verbatim match with Tex/VLSI_20261/code/FA28.sp
+.subckt FA28 a b ci s co vdd
+* Carry PUN (10T total with PDN; Ci placed closest to cob)
+MP1  x   a  vdd vdd CMOSP l=180n w=3u
+MP2  x   b  vdd vdd CMOSP l=180n w=3u
+MP3  cob ci x   vdd CMOSP l=180n w=3u
+MP4  y   b  vdd vdd CMOSP l=180n w=3u
+MP5  cob a  y   vdd CMOSP l=180n w=3u
+* Carry PDN (mirror of PUN - not dual)
+MN1  xn  a  0   0   CMOSN l=180n w=720n
+MN2  xn  b  0   0   CMOSN l=180n w=720n
+MN3  cob ci xn  0   CMOSN l=180n w=720n
+MN4  yn  b  0   0   CMOSN l=180n w=720n
+MN5  cob a  yn  0   CMOSN l=180n w=720n
+* Sum PUN: 2-stack (A+B+Ci).Cob + 3-stack (A.B.Ci)
+MP6  z   a  vdd vdd CMOSP l=180n w=3u
+MP7  z   b  vdd vdd CMOSP l=180n w=3u
+MP8  z   ci vdd vdd CMOSP l=180n w=3u
+MP9  sb  cob z  vdd CMOSP l=180n w=3u
+MP10 w1  a  vdd vdd CMOSP l=180n w=4.5u
+MP11 w2  b  w1  vdd CMOSP l=180n w=4.5u
+MP12 sb  ci w2  vdd CMOSP l=180n w=4.5u
+* Sum PDN (mirror of PUN)
+MN6  zn  a  0   0   CMOSN l=180n w=720n
+MN7  zn  b  0   0   CMOSN l=180n w=720n
+MN8  zn  ci 0   0   CMOSN l=180n w=720n
+MN9  sb  cob zn 0   CMOSN l=180n w=720n
+MN10 w1n a  0   0   CMOSN l=180n w=1.08u
+MN11 w2n b  w1n 0   CMOSN l=180n w=1.08u
+MN12 sb  ci w2n 0   CMOSN l=180n w=1.08u
+* Output buffer inverters (2x)
+XIS sb  s  vdd INV2
+XIC cob co vdd INV2
+.ends FA28
+
+* --- 11. Part 1 Reference Baseline: FA34 = HA14 + HA14 + OR2 (34T) ---
+.subckt FA34 a b ci s co vdd
+XH1 a  b  s1 c1 vdd HA14
+XH2 s1 ci s  c2 vdd HA14
+XO  c1 c2 co    vdd OR2
+.ends FA34
+
+* --- 12. Part 2: 4x4 Unsigned Array Multiplier (MUL4 - 376T) ---
+* 16 AND2 (96T) + 4 HA14 (56T) + 8 FA28 (224T) = 376T
+.subckt MUL4 a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 p4 p5 p6 p7 vdd
+* Partial product matrix pp_ij = a_j . b_i
+XG00 a0 b0 p0   vdd AND2
+XG01 a1 b0 pp01 vdd AND2
+XG02 a2 b0 pp02 vdd AND2
+XG03 a3 b0 pp03 vdd AND2
+XG10 a0 b1 pp10 vdd AND2
+XG11 a1 b1 pp11 vdd AND2
+XG12 a2 b1 pp12 vdd AND2
+XG13 a3 b1 pp13 vdd AND2
+XG20 a0 b2 pp20 vdd AND2
+XG21 a1 b2 pp21 vdd AND2
+XG22 a2 b2 pp22 vdd AND2
+XG23 a3 b2 pp23 vdd AND2
+XG30 a0 b3 pp30 vdd AND2
+XG31 a1 b3 pp31 vdd AND2
+XG32 a2 b3 pp32 vdd AND2
+XG33 a3 b3 pp33 vdd AND2
+* Row 1 (ripple carry always enters fast Ci pin of FA28)
+XH10 pp01 pp10     p1  c10 vdd HA14
+XF11 pp02 pp11 c10 s11 c11 vdd FA28
+XF12 pp03 pp12 c11 s12 c12 vdd FA28
+XH13 pp13 c12      s13 c13 vdd HA14
+* Row 2
+XH20 s11  pp20     p2  c20 vdd HA14
+XF21 s12  pp21 c20 s21 c21 vdd FA28
+XF22 s13  pp22 c21 s22 c22 vdd FA28
+XF23 c13  pp23 c22 s23 c23 vdd FA28
+* Row 3
+XH30 s21  pp30     p3  c30 vdd HA14
+XF31 s22  pp31 c30 p4  c31 vdd FA28
+XF32 s23  pp32 c31 p5  c32 vdd FA28
+XF33 c23  pp33 c32 p6  p7  vdd FA28
+.ends MUL4
+
+* --- 13. Part 3A: 4x4 Signed Baugh-Wooley Multiplier (MUL4S - 380T) ---
+* Exact verbatim match with Tex/VLSI_20261/code/MUL4S.sp
+* Only 3 localized changes vs MUL4 (+4T):
+*   1) 6 negative partial products -> NAND2 (-12T)
+*   2) H13 -> XF13 (FA28) with B=vdd (+2^4 constant) and Ci=c12 (+14T)
+*   3) XI7 (INV) inverting c33 -> p7 (+2^7 mod 2^8 constant) (+2T)
+.subckt MUL4S a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 p4 p5 p6 p7 vdd
+XG00 a0 b0 p0   vdd AND2
+XG01 a1 b0 pp01 vdd AND2
+XG02 a2 b0 pp02 vdd AND2
+XG03 a3 b0 pp03 vdd NAND2
+XG10 a0 b1 pp10 vdd AND2
+XG11 a1 b1 pp11 vdd AND2
+XG12 a2 b1 pp12 vdd AND2
+XG13 a3 b1 pp13 vdd NAND2
+XG20 a0 b2 pp20 vdd AND2
+XG21 a1 b2 pp21 vdd AND2
+XG22 a2 b2 pp22 vdd AND2
+XG23 a3 b2 pp23 vdd NAND2
+XG30 a0 b3 pp30 vdd NAND2
+XG31 a1 b3 pp31 vdd NAND2
+XG32 a2 b3 pp32 vdd NAND2
+XG33 a3 b3 pp33 vdd AND2
+* Row 1
+XH10 pp01 pp10         p1  c10 vdd HA14
+XF11 pp02 pp11 c10     s11 c11 vdd FA28
+XF12 pp03 pp12 c11     s12 c12 vdd FA28
+XF13 pp13 vdd  c12     s13 c13 vdd FA28
+* Row 2
+XH20 s11  pp20         p2  c20 vdd HA14
+XF21 s12  pp21 c20     s21 c21 vdd FA28
+XF22 s13  pp22 c21     s22 c22 vdd FA28
+XF23 c13  pp23 c22     s23 c23 vdd FA28
+* Row 3
+XH30 s21  pp30         p3  c30 vdd HA14
+XF31 s22  pp31 c30     p4  c31 vdd FA28
+XF32 s23  pp32 c31     p5  c32 vdd FA28
+XF33 c23  pp33 c32     p6  c33 vdd FA28
+XI7  c33  p7   vdd INV
+.ends MUL4S

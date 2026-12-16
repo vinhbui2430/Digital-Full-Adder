@@ -1,0 +1,48 @@
+* ============================================================================
+* 08_leakage_dc_tb.cir - True DC Operating-Point Static Leakage (.op + .step)
+* States: 0=(0x0), 1=(15x15), 2=(10x5), 3=(15x0), 4=(8x8) at TT, 27C, 1.8V
+* Expected (Tables 4.6 & 5.6): MUL4 avg ~ 3.70 nW | MUL4S avg ~ 3.72 nW
+* ============================================================================
+.include ../models/tsmc180.lib
+.lib cells.lib
+.temp 27
+
+.step param st list 0 1 2 3 4
+
+VTB   vtb   0 1.8
+VDD_U vdd_u 0 1.8
+VDD_S vdd_s 0 1.8
+
+VA0 a0 0 {table(st,0,0.0,1,1.8,2,0.0,3,1.8,4,0.0)}
+VA1 a1 0 {table(st,0,0.0,1,1.8,2,1.8,3,1.8,4,0.0)}
+VA2 a2 0 {table(st,0,0.0,1,1.8,2,0.0,3,1.8,4,0.0)}
+VA3 a3 0 {table(st,0,0.0,1,1.8,2,1.8,3,1.8,4,1.8)}
+VB0 b0 0 {table(st,0,0.0,1,1.8,2,1.8,3,0.0,4,0.0)}
+VB1 b1 0 {table(st,0,0.0,1,1.8,2,0.0,3,0.0,4,0.0)}
+VB2 b2 0 {table(st,0,0.0,1,1.8,2,1.8,3,0.0,4,0.0)}
+VB3 b3 0 {table(st,0,0.0,1,1.8,2,0.0,3,0.0,4,1.8)}
+
+XMUL4  a0 a1 a2 a3 b0 b1 b2 b3 pu0 pu1 pu2 pu3 pu4 pu5 pu6 pu7 vdd_u MUL4
+XMUL4S a0 a1 a2 a3 b0 b1 b2 b3 ps0 ps1 ps2 ps3 ps4 ps5 ps6 ps7 vdd_s MUL4S
+
+XLU0 pu0 vtb LOAD4
+XLU1 pu1 vtb LOAD4
+XLU2 pu2 vtb LOAD4
+XLU3 pu3 vtb LOAD4
+XLU4 pu4 vtb LOAD4
+XLU5 pu5 vtb LOAD4
+XLU6 pu6 vtb LOAD4
+XLU7 pu7 vtb LOAD4
+XLS0 ps0 vtb LOAD4
+XLS1 ps1 vtb LOAD4
+XLS2 ps2 vtb LOAD4
+XLS3 ps3 vtb LOAD4
+XLS4 ps4 vtb LOAD4
+XLS5 ps5 vtb LOAD4
+XLS6 ps6 vtb LOAD4
+XLS7 ps7 vtb LOAD4
+
+.op
+.meas op pstat_mul4  PARAM -V(vdd_u)*I(VDD_U)
+.meas op pstat_mul4s PARAM -V(vdd_s)*I(VDD_S)
+.end

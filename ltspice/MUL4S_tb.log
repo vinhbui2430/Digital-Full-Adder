@@ -1,0 +1,67 @@
+Circuit: * C:\Users\ADMIN\Desktop\code\FA\ltspice\MUL4S_tb.asc
+
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Ignoring BSIM parameter XL
+Ignoring BSIM parameter XW
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
+Starting Gmin stepping
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+Gmin = 1.89714e-08
+Gmin = 2.03704e-09
+Gmin = 2.18725e-10
+Gmin = 2.34854e-11
+Gmin = 2.52173e-12
+Gmin = 2.70769e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
+
+
+p_avg_counter: AVG(-v(vdd1)*i(vdd1))=0.000273612 FROM 4e-09 TO 1.024e-06
+
+
+Date: Wed Dec 16 11:49:27 2026
+Total elapsed time: 25.811 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 243417
+traniter = 242969
+tranpoints = 106221
+accept = 104872
+rejected = 1349
+matrix size = 250
+fillins = 564
+solver = Normal
+Avg thread counts: 8.0/3.0/1.1/1.0
+Matrix Compiler1: 96.44 KB object code size  15.5/6.0/[4.9]
+Matrix Compiler2: 43.75 KB object code size  5.6/3.3/[2.6]
+

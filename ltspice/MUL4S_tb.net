@@ -1,0 +1,150 @@
+* C:\Users\ADMIN\Desktop\code\FA\ltspice\MUL4S_tb.asc
+VTB vtb 0 1.8
+VDD1 vdd1 0 1.8
+VA0 in_a0 0 PULSE(1.8 0 4n 50p 50p 4n 8n)
+XXDA0 in_a0 a0 vtb inv4x
+VA1 in_a1 0 PULSE(1.8 0 8n 50p 50p 8n 16n)
+XXDA1 in_a1 a1 vtb inv4x
+VA2 in_a2 0 PULSE(1.8 0 16n 50p 50p 16n 32n)
+XXDA2 in_a2 a2 vtb inv4x
+VA3 in_a3 0 PULSE(1.8 0 32n 50p 50p 32n 64n)
+XXDA3 in_a3 a3 vtb inv4x
+VB0 in_b0 0 PULSE(1.8 0 64n 50p 50p 64n 128n)
+XXDB0 in_b0 b0 vtb inv4x
+VB1 in_b1 0 PULSE(1.8 0 128n 50p 50p 128n 256n)
+XXDB1 in_b1 b1 vtb inv4x
+VB2 in_b2 0 PULSE(1.8 0 256n 50p 50p 256n 512n)
+XXDB2 in_b2 b2 vtb inv4x
+VB3 in_b3 0 PULSE(1.8 0 512n 50p 50p 512n 1024n)
+XXDB3 in_b3 b3 vtb inv4x
+XXDUT a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 p4 p5 p6 p7 vdd1 mul4s
+XXLP0 p0 vtb load4
+XXLP1 p1 vtb load4
+XXLP2 p2 vtb load4
+XXLP3 p3 vtb load4
+XXLP4 p4 vtb load4
+XXLP5 p5 vtb load4
+XXLP6 p6 vtb load4
+XXLP7 p7 vtb load4
+
+* block symbol definitions
+.subckt inv4x in out vdd
+M1 out in vdd vdd CMOSP l=180n w=6u
+M2 out in 0 0 CMOSN l=180n w=1.44u
+.ends inv4x
+
+.subckt mul4s a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 p4 p5 p6 p7 vdd
+XXG00 a0 b0 p0 vdd and2
+XXG01 a1 b0 pp01 vdd and2
+XXG02 a2 b0 pp02 vdd and2
+XXG03 a3 b0 pp03 vdd nand2
+XXG10 a0 b1 pp10 vdd and2
+XXG11 a1 b1 pp11 vdd and2
+XXG12 a2 b1 pp12 vdd and2
+XXG13 a3 b1 pp13 vdd nand2
+XXG20 a0 b2 pp20 vdd and2
+XXG21 a1 b2 pp21 vdd and2
+XXG22 a2 b2 pp22 vdd and2
+XXG23 a3 b2 pp23 vdd nand2
+XXG30 a0 b3 pp30 vdd nand2
+XXG31 a1 b3 pp31 vdd nand2
+XXG32 a2 b3 pp32 vdd nand2
+XXG33 a3 b3 pp33 vdd and2
+XXH10 pp01 pp10 p1 c10 vdd ha14
+XXF11 pp02 pp11 c10 s11 c11 vdd fa28
+XXF12 pp03 pp12 c11 s12 c12 vdd fa28
+XXF13 pp13 vdd c12 s13 c13 vdd fa28
+XXH20 s11 pp20 p2 c20 vdd ha14
+XXF21 s12 pp21 c20 s21 c21 vdd fa28
+XXF22 s13 pp22 c21 s22 c22 vdd fa28
+XXF23 c13 pp23 c22 s23 c23 vdd fa28
+XXH30 s21 pp30 p3 c30 vdd ha14
+XXF31 s22 pp31 c30 p4 c31 vdd fa28
+XXF32 s23 pp32 c31 p5 c32 vdd fa28
+XXF33 c23 pp33 c32 p6 c33 vdd fa28
+XXI7 c33 p7 vdd inv
+.ends mul4s
+
+.subckt load4 in vdd
+XX1 in o1 vdd inv
+XX2 in o2 vdd inv
+XX3 in o3 vdd inv
+XX4 in o4 vdd inv
+.ends load4
+
+.subckt and2 a b out vdd
+XX1 a b nd vdd nand2
+XX2 nd out vdd inv
+.ends and2
+
+.subckt nand2 a b out vdd
+MP1 out a vdd vdd CMOSP l=180n w=1.5u
+MP2 out b vdd vdd CMOSP l=180n w=1.5u
+MN1 out a x 0 CMOSN l=180n w=700n
+MN2 x b 0 0 CMOSN l=180n w=700n
+.ends nand2
+
+.subckt ha14 a b s c vdd
+XXN a b nd vdd nand2
+XXI nd c vdd inv
+XXR1 a b nr vdd nor2
+XXR2 c nr s vdd nor2
+.ends ha14
+
+.subckt fa28 a b ci s co vdd
+MP1 x a vdd vdd CMOSP l=180n w=3u
+MP2 x b vdd vdd CMOSP l=180n w=3u
+MP3 cob ci x vdd CMOSP l=180n w=3u
+MP4 y b vdd vdd CMOSP l=180n w=3u
+MP5 cob a y vdd CMOSP l=180n w=3u
+MN1 xn a 0 0 CMOSN l=180n w=720n
+MN2 xn b 0 0 CMOSN l=180n w=720n
+MN3 cob ci xn 0 CMOSN l=180n w=720n
+MN4 yn b 0 0 CMOSN l=180n w=720n
+MN5 cob a yn 0 CMOSN l=180n w=720n
+MP6 z a vdd vdd CMOSP l=180n w=3u
+MP7 z b vdd vdd CMOSP l=180n w=3u
+MP8 z ci vdd vdd CMOSP l=180n w=3u
+MP9 sb cob z vdd CMOSP l=180n w=3u
+MP10 w1 a vdd vdd CMOSP l=180n w=4.5u
+MP11 w2 b w1 vdd CMOSP l=180n w=4.5u
+MP12 sb ci w2 vdd CMOSP l=180n w=4.5u
+MN6 zn a 0 0 CMOSN l=180n w=720n
+MN7 zn b 0 0 CMOSN l=180n w=720n
+MN8 zn ci 0 0 CMOSN l=180n w=720n
+MN9 sb cob zn 0 CMOSN l=180n w=720n
+MN10 w1n a 0 0 CMOSN l=180n w=1.08u
+MN11 w2n b w1n 0 CMOSN l=180n w=1.08u
+MN12 sb ci w2n 0 CMOSN l=180n w=1.08u
+XXIC cob co vdd inv2
+XXIS sb s vdd inv2
+.ends fa28
+
+.subckt inv in out vdd
+M1 out in vdd vdd CMOSP l=180n w=1.5u
+M2 out in 0 0 CMOSN l=180n w=360n
+.ends inv
+
+.subckt nor2 a b out vdd
+MP1 y a vdd vdd CMOSP l=180n w=3u
+MP2 out b y vdd CMOSP l=180n w=3u
+MN1 out a 0 0 CMOSN l=180n w=360n
+MN2 out b 0 0 CMOSN l=180n w=360n
+.ends nor2
+
+.subckt inv2 in out vdd
+M1 out in vdd vdd CMOSP l=180n w=3u
+M2 out in 0 0 CMOSN l=180n w=720n
+.ends inv2
+
+.model NMOS NMOS
+.model PMOS PMOS
+.lib C:\Users\ADMIN\AppData\Local\LTspice\lib\cmp\standard.mos
+* MUL4S_tb.asc - 4x4 Signed Baugh-Wooley Multiplier (256/256 counter, T=4ns)
+.include tsmc180.lib
+.temp 27
+.options plotwinsize=0
+.tran 0 1024n 0 10p
+.meas tran p_avg_counter AVG (-V(vdd1)*I(VDD1)) FROM 4n TO 1024n
+.backanno
+.end
