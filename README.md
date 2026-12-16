@@ -146,7 +146,10 @@ python sim\verify_all_ltspice.py --reuse
 python ltspice\verify_schematics.py
 ```
 
-### 4.4. Kịch bản Demo nhanh theo phân công bảo vệ (3 thành viên)
-1. **Nguyễn Đức Phúc (Testbench & Phần 1):** Mở `ltspice\FO4_tb.asc` bấm Run + `Ctrl+L` chứng minh `1 FO4 = 104,46 ps`; mở `sim\03_fa28_vs_fa34_euler57_tb.cir` chỉ trực tiếp glitch trên `V(s34)` so với `V(s28)` sạch và chênh lệch công suất `58,3 µW` vs `93,8 µW`.
-2. **Trần Trung Hiếu (Phần 2 — `MUL4`):** Mở `ltspice\MUL4.asc` chỉ cấu trúc 16 `AND2` + 4 `HA14` + 8 `FA28` (376T); mở `sim\05_mul4_crit_tb.cir` zoom vùng `4–6,5 ns` chứng minh đường găng `(0,0) → (11,11)` tại `P6` đạt `1,94 ns (18,6 FO4 < 25 FO4)`.
-3. **Bùi Đức Công Vinh (Phần 3A — `MUL4S`):** Mở `ltspice\MUL4S.asc` chỉ đúng 3 vị trí sửa đổi (`6 NAND2`, `XF13` nối `B=vdd, Ci=c12`, `XI7` tại `P7`); mở `sim\06_mul4s_256_rand_tb.cir` tại `t = 0–24 ns` chứng minh 6 trường hợp biên (`(-8)×(-8) = +64 = 0100_0000_2`) và `sim\07_mul4s_crit_tb.cir` chứng minh đường găng `3×3 → 2×(-1)` đạt `2 012,4 ps (19,26 FO4)`.
+### 4.4. Phân công công việc & Kịch bản Demo bảo vệ (đồng bộ Báo cáo & Slide 03)
+
+| Thành viên & MSSV | Vai trò & Nhiệm vụ chính | Kịch bản Demo trực tiếp trên LTspice |
+|---|---|---|
+| **Nguyễn Đức Phúc** (`20234032`, *Trưởng nhóm*) | Testbench theo đề & đo FO4; Phần 2 (`MUL4`, đường găng, bảng Spec, tính tay STA/Rabaey); Phần 3A (`Baugh–Wooley`, `MUL4S`); kiểm chứng chéo LTspice ↔ ngspice & tổng hợp báo cáo | Mở `ltspice\FO4_tb.asc` (`Ctrl+L` → `104,46 ps`); mở `ltspice\MUL4.asc` / `MUL4S.asc` chỉ 376T → 380T (`+4T`); mở `sim\05_mul4_crit_tb.cir` (`0×0 → 11×11`: `1 940,8 ps`), `sim\06_mul4s_256_rand_tb.cir` (`(-8)×(-8) = +64` tại `t = 0–4 ns`) và `sim\07_mul4s_crit_tb.cir` (`3×3 → 2×(-1)`: `2 012,4 ps`) |
+| **Trần Trung Hiếu** (`20234010`) | BTL giữa kỳ; Phần 1: tối ưu Boolean, chọn Mirror Adder `FA28`, tính kích thước transistor, vẽ schematic `FA28` & so sánh `FA28` với `FA34` | Mở `ltspice\FA28.asc`, `AND2.asc`, `HA14.asc` chỉ rõ kích thước từng nhánh (`0,72/3,00 µm`, `1,08/4,50 µm`, `INV2`) và vị trí chân `Ci` đặt sát nút `cob`; giải trình cơ sở tự đối ngẫu từ ECE 4740 Lecture 20 & Weste Hình 11.4 |
+| **Bùi Đức Công Vinh** (`20210969`) | Phần 1: đồ thị Euler & Stick Diagram `FA28`; mô phỏng FA 56 chuyển trạng thái (trễ từng cung, công suất, PDP, glitch); vẽ hình draw.io & hoàn thiện slide | Mở `ltspice\FA28_tb.asc` chạy dạng sóng 8/8 tổ hợp và mở `sim\03_fa28_vs_fa34_euler57_tb.cir` so sánh trực tiếp xung glitch trên `V(s34)` so với `V(s28)` sạch và mức giảm công suất/PDP (`58,3 µW` vs `93,8 µW`) |
